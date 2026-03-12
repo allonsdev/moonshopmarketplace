@@ -1,0 +1,538 @@
+{% load static %}
+{% load static i18n %}
+<!doctype html>
+<html lang="en">
+<head>
+<title>Zimbabwe Moonshop Marketplace</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="description" content="Lucid Bootstrap 4.1.1 Admin Template">
+<meta name="author" content="WrapTheme, design by: ThemeMakker.com">
+<base href="{% static '/dashboard/' %}"/>
+<link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="assets/vendor/animate-css/animate.min.css">
+
+<link rel="stylesheet" href="assets/vendor/jquery-datatable/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" href="assets/vendor/jquery-datatable/fixedeader/dataTables.fixedcolumns.bootstrap4.min.css">
+<link rel="stylesheet" href="assets/vendor/jquery-datatable/fixedeader/dataTables.fixedheader.bootstrap4.min.css">
+<link rel="stylesheet" href="assets/vendor/sweetalert/sweetalert.css"/>
+
+<!-- MAIN CSS -->
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/color_skins.css">
+<style>
+    td.details-control {
+    background: url('assets/images/details_open.png') no-repeat center center;
+    cursor: pointer;
+}
+    tr.shown td.details-control {
+        background: url('assets/images/details_close.png') no-repeat center center;
+    }
+</style>
+</head>
+<body class="theme-blush">
+
+<!-- Page Loader -->
+<div class="page-loader-wrapper">
+    <div class="loader">
+        <div class="m-t-30"><img src="assets/images/logo-icon.svg" width="48" height="48" alt="Lucid"></div>
+        <p>Please wait...</p>        
+    </div>
+</div>
+<!-- Overlay For Sidebars -->
+
+<div id="wrapper">
+
+    <nav class="navbar navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="javascript:void(0)"><img src="assets/images/logo.svg" alt="Lucid Logo" class="img-responsive logo"></a>                
+            </div>
+            
+            <div class="navbar-right">
+                <form id="navbar-search" class="navbar-form search-form">
+                    <input value="" class="form-control" placeholder="Search here..." type="text">
+                    <button type="button" class="btn btn-default"><i class="icon-magnifier"></i></button>
+                </form>                
+
+                <div id="navbar-menu">
+                    <ul class="nav navbar-nav">
+                        <li>
+                        </li>
+                        <li>
+                        </li>
+                        <li>
+                        </li>
+                        <li>
+                        </li>
+                        <li class="dropdown">
+                    
+                        </li>
+                        <li class="dropdown">
+ 
+                        </li>
+                        <li>
+                            <a href="#" class="icon-menu d-none d-sm-block rightbar_btn"><i class="icon-equalizer"></i></a>
+                        </li>
+                        <li>
+                            <div class="user-account margin-0">
+                                <div class="dropdown mt-0">
+                                    <a href="javascript:void(0);" class="dropdown-toggle user-name" data-toggle="dropdown">
+                                        <img src="assets/images/user.png" class="rounded-circle user-photo" alt="User Profile Picture">
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-right account">
+                                        <li>
+                                            <span>Welcome,</span>
+                                            <strong>Alizee Thomas</strong>
+                                        </li>
+                                        <li class="divider"></li>
+                                        <li><a href="page-profile2.html"><i class="icon-user"></i>My Profile</a></li>
+                                        <li><a href="page-login.html"><i class="icon-power"></i>Logout</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="navbar-btn">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
+                    <i class="lnr lnr-menu fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="rightbar" class="rightbar">
+        <div class="sidebar-scroll">            
+            <!-- Nav tabs -->
+            <ul class="nav nav-tabs-new">                
+                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#Chat"><i class="icon-book-open"></i></a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#setting"><i class="icon-settings"></i></a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#question"><i class="icon-question"></i></a></li>                
+            </ul>
+                
+            <!-- Tab panes -->
+            <div class="tab-content">
+                <div class="tab-pane animated fadeIn active" id="Chat">
+                    <form>
+                        <div class="input-group m-b-20">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" ><i class="icon-magnifier"></i></span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Search...">
+                        </div>
+                    </form>
+                    <ul class="right_chat list-unstyled">
+                        <li class="online">
+                            <a href="javascript:void(0);">
+                                <div class="media">
+                                    <img class="media-object " src="assets/images/xs/avatar4.jpg" alt="">
+                                    <div class="media-body">
+                                        <span class="name">Chris Fox</span>
+                                        <span class="message">Designer, Blogger</span>
+                                        <span class="badge badge-outline status"></span>
+                                    </div>
+                                </div>
+                            </a>                            
+                        </li>
+                        <li class="online">
+                            <a href="javascript:void(0);">
+                                <div class="media">
+                                    <img class="media-object " src="assets/images/xs/avatar5.jpg" alt="">
+                                    <div class="media-body">
+                                        <span class="name">Joge Lucky</span>
+                                        <span class="message">Java Developer</span>
+                                        <span class="badge badge-outline status"></span>
+                                    </div>
+                                </div>
+                            </a>                            
+                        </li>
+                        <li class="offline">
+                            <a href="javascript:void(0);">
+                                <div class="media">
+                                    <img class="media-object " src="assets/images/xs/avatar2.jpg" alt="">
+                                    <div class="media-body">
+                                        <span class="name">Isabella</span>
+                                        <span class="message">CEO, Thememakker</span>
+                                        <span class="badge badge-outline status"></span>
+                                    </div>
+                                </div>
+                            </a>                            
+                        </li>
+                        <li class="offline">
+                            <a href="javascript:void(0);">
+                                <div class="media">
+                                    <img class="media-object " src="assets/images/xs/avatar1.jpg" alt="">
+                                    <div class="media-body">
+                                        <span class="name">Folisise Chosielie</span>
+                                        <span class="message">Art director, Movie Cut</span>
+                                        <span class="badge badge-outline status"></span>
+                                    </div>
+                                </div>
+                            </a>                            
+                        </li>
+                        <li class="online">
+                            <a href="javascript:void(0);">
+                                <div class="media">
+                                    <img class="media-object " src="assets/images/xs/avatar3.jpg" alt="">
+                                    <div class="media-body">
+                                        <span class="name">Alexander</span>
+                                        <span class="message">Writter, Mag Editor</span>
+                                        <span class="badge badge-outline status"></span>
+                                    </div>
+                                </div>
+                            </a>                            
+                        </li>                        
+                    </ul>
+                </div>
+                <div class="tab-pane animated fadeIn" id="setting">
+                    <h6>Choose Skin</h6>
+                    <ul class="choose-skin list-unstyled">
+                        <li data-theme="purple">
+                            <div class="purple"></div>
+                            <span>Purple</span>
+                        </li>                   
+                        <li data-theme="blue">
+                            <div class="blue"></div>
+                            <span>Blue</span>
+                        </li>
+                        <li data-theme="cyan">
+                            <div class="cyan"></div>
+                            <span>Cyan</span>
+                        </li>
+                        <li data-theme="green">
+                            <div class="green"></div>
+                            <span>Green</span>
+                        </li>
+                        <li data-theme="orange">
+                            <div class="orange"></div>
+                            <span>Orange</span>
+                        </li>
+                        <li data-theme="blush" class="active">
+                            <div class="blush"></div>
+                            <span>Blush</span>
+                        </li>
+                    </ul>
+                    <hr>
+                    <h6>General Settings</h6>
+                    <ul class="setting-list list-unstyled">
+                        <li>
+                            <label class="fancy-checkbox">
+                                <input type="checkbox" name="checkbox">
+                                <span>Report Panel Usag</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="fancy-checkbox">
+                                <input type="checkbox" name="checkbox" checked>
+                                <span>Email Redirect</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="fancy-checkbox">
+                                <input type="checkbox" name="checkbox" checked>
+                                <span>Notifications</span>
+                            </label>                      
+                        </li>
+                        <li>
+                            <label class="fancy-checkbox">
+                                <input type="checkbox" name="checkbox">
+                                <span>Auto Updates</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="fancy-checkbox">
+                                <input type="checkbox" name="checkbox">
+                                <span>Offline</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="fancy-checkbox">
+                                <input type="checkbox" name="checkbox">
+                                <span>Location Permission</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-pane animated fadeIn" id="question">
+                    <form>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" ><i class="icon-magnifier"></i></span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Search...">
+                        </div>
+                    </form>
+                    <ul class="list-unstyled question">
+                        <li class="menu-heading">HOW-TO</li>
+                        <li><a href="javascript:void(0);">How to Create Campaign</a></li>
+                        <li><a href="javascript:void(0);">Boost Your Sales</a></li>
+                        <li><a href="javascript:void(0);">Website Analytics</a></li>
+                        <li class="menu-heading">ACCOUNT</li>
+                        <li><a href="javascript:void(0);">Cearet New Account</a></li>
+                        <li><a href="javascript:void(0);">Change Password?</a></li>
+                        <li><a href="javascript:void(0);">Privacy &amp; Policy</a></li>
+                        <li class="menu-heading">BILLING</li>
+                        <li><a href="javascript:void(0);">Payment info</a></li>
+                        <li><a href="javascript:void(0);">Auto-Renewal</a></li>                        
+                        <li class="menu-button m-t-30">
+                            <a href="javascript:void(0);" class="btn btn-primary"><i class="icon-question"></i> Need Help?</a>
+                        </li>
+                    </ul>
+                </div>                
+            </div>          
+        </div>
+    </div>
+
+    <div class="main_menu">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+
+                <div class="navbar-collapse align-items-center collapse" id="navbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown active">
+                            <a href="/admins/dashboard/" class="nav-link">
+                                <i class="icon-speedometer"></i> Dashboard
+                            </a>
+                      
+                        </li>
+                        <li class="nav-item dropdown active">
+                            <a href="/admin" class="nav-link"><i class="icon-grid"></i> <span>Admin Access</span></a>
+                        
+                        </li>
+                        <li class="nav-item dropdown active">
+                            <a href="/admins/managetranscations/" class="nav-link"><i class="icon-grid"></i> <span>Transactions</span></a>
+                        
+                        </li>
+                        <li class="nav-item dropdown active">
+                            <a href="/admins/manageproductsandsales/" class="nav-link"><i class="icon-grid"></i> <span>Manage Products and Sales</span></a>
+                        
+                        </li>
+                        <li class="nav-item dropdown active">
+                            <a href="/admins/managevendors/" class="nav-link"><i class="icon-grid"></i> <span>Manage Vendors</span></a>
+                        
+                        </li>
+                        <li class="nav-item dropdown active">
+                            <a href="/admins/newsletter/" class="nav-link"><i class="icon-grid"></i> <span>Newsletter</span></a>
+                        
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </div>
+
+
+    <div id="main-content">
+        <div class="container">
+            <div class="block-header">
+                <div class="row">
+                    <div class="col-lg-5 col-md-8 col-sm-12">                        
+                        <h2>View Sales and Manage Products</h2>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html"><i class="icon-home"></i></a></li>                            
+                            <li class="breadcrumb-item">Admin</li>
+                            <li class="breadcrumb-item active">Transactions</li>
+                        </ul>
+                    </div>            
+                    <div class="col-lg-7 col-md-4 col-sm-12 text-right">
+                        <div class="inlineblock text-center m-r-15 m-l-15 hidden-sm">
+                            <div class="sparkline text-left" data-type="line" data-width="8em" data-height="20px" data-line-Width="1" data-line-Color="#00c5dc"
+                                data-fill-Color="transparent">3,5,1,6,5,4,8,3</div>
+                            <span>Visitors</span>
+                        </div>
+                        <div class="inlineblock text-center m-r-15 m-l-15 hidden-sm">
+                            <div class="sparkline text-left" data-type="line" data-width="8em" data-height="20px" data-line-Width="1" data-line-Color="#f4516c"
+                                data-fill-Color="transparent">4,6,3,2,5,6,5,4</div>
+                            <span>Visits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row clearfix">
+         
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="header">
+                            <h2>Sales<small>List of all sales</small> </h2>                            
+                        </div>
+                        <div class="body">
+						<div class="table-responsive">
+                            <table class="table table-bordered table-striped table-hover dataTable js-exportable">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Total Price</th>
+                                        <th>Payment Status</th>
+                                        <th>Sale Date</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Total Price</th>
+                                        <th>Payment Status</th>
+                                        <th>Sale Date</th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    {% for sale in sales %}
+                                    <tr>
+                                        <td>{{ sale.customer.username }}</td>
+                                        <td>{{ sale.product.name }}</td>
+                                        <td>{{ sale.quantity }}</td>
+                                        <td>${{ sale.total_price }}</td>
+                                        <td>
+                                            {% if sale.payment_status %}
+                                                Confirmed
+                                            {% else %}
+                                                Pending
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ sale.sale_date|date:"Y-m-d H:i:s" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                            
+							</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="header">
+                            <h2>Manage Products<small>List of all products in the system</small> </h2>                            
+                        </div>
+                        <div class="body">
+						<div class="table-responsive">
+                            <table class="table table-bordered table-striped table-hover dataTable js-exportable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Vendor</th>
+                                        <th>Approved</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Vendor</th>
+                                        <th>Approved</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    {% for product in products %}
+                                    <tr id="product-row-{{ product.id }}">
+                                        <td>{{ product.name }}</td>
+                                        <td>{{ product.category.name }}</td>
+                                        <td>{{ product.price }}</td>
+                                        <td>{{ product.stock }}</td>
+                                        <td>{{ product.vendor.shop_name }}</td>
+                                        <td id="product-status-{{ product.id }}">{{ product.approved|yesno:"Yes,No" }}</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm approve-btn" 
+                                                    data-id="{{ product.id }}" 
+                                                    onclick="approveProduct({{ product.id }})">Approve</button>
+                                            <button class="btn btn-danger btn-sm decline-btn" 
+                                                    data-id="{{ product.id }}" 
+                                                    onclick="declineProduct({{ product.id }})">Decline</button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                            
+							</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    
+</div>
+
+{% csrf_token %}
+<script>
+    const csrfToken = '{{ csrf_token }}';
+    function approveProduct(productId) {
+    $.ajax({
+        url: `/product/approve/${productId}/`, // Replace with your actual URL pattern
+        method: "POST",
+        headers: {
+            "X-CSRFToken": $("input[name=csrfmiddlewaretoken]").val(), // CSRF token
+        },
+        success: function (response) {
+            // Update the status cell
+            $(`#product-status-${productId}`).text("Yes");
+            alert("Product approved successfully!");
+        },
+        error: function (xhr, status, error) {
+            alert("Failed to approve the product.");
+        },
+    });
+}
+
+function declineProduct(productId) {
+    $.ajax({
+        url: `/product/decline/${productId}/`, // Replace with your actual URL pattern
+        method: "POST",
+        headers: {
+            "X-CSRFToken": $("input[name=csrfmiddlewaretoken]").val(), // CSRF token
+        },
+        success: function (response) {
+            // Update the status cell
+            $(`#product-status-${productId}`).text("No");
+            alert("Product declined successfully!");
+        },
+        error: function (xhr, status, error) {
+            alert("Failed to decline the product.");
+        },
+    });
+}
+
+
+</script>
+<!-- Javascript -->
+<script src="assets/bundles/libscripts.bundle.js"></script>    
+<script src="assets/bundles/vendorscripts.bundle.js"></script>
+
+<script src="assets/bundles/datatablescripts.bundle.js"></script>
+<script src="assets/vendor/jquery-datatable/buttons/dataTables.buttons.min.js"></script>
+<script src="assets/vendor/jquery-datatable/buttons/buttons.bootstrap4.min.js"></script>
+<script src="assets/vendor/jquery-datatable/buttons/buttons.colVis.min.js"></script>
+<script src="assets/vendor/jquery-datatable/buttons/buttons.html5.min.js"></script>
+<script src="assets/vendor/jquery-datatable/buttons/buttons.print.min.js"></script>
+
+<script src="assets/vendor/sweetalert/sweetalert.min.js"></script> <!-- SweetAlert Plugin Js --> 
+
+
+<script src="assets/bundles/mainscripts.bundle.js"></script>
+<script src="assets/js/pages/tables/jquery-datatable.js"></script>
+</body>
+
+<!-- Mirrored from www.wrraptheme.com/templates/lucid/html/h-menu/table-jquery-datatable.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 05 Jan 2025 09:17:58 GMT -->
+</html>

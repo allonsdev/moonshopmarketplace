@@ -1,0 +1,1144 @@
+{% load static %}
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="keywords" content="">
+	<meta name="author" content="HugeBinary">
+	<meta name="robots" content="">
+	<meta name="description" content="MoonCart Shop & eCommerce HTML Template">
+	<meta property="og:title" content="MoonCart Shop & eCommerce HTML Template">
+	<meta property="og:description" content="MoonCart Shop & eCommerce HTML Template">
+	<meta name="format-detection" content="telephone=no">
+	<base href="{% static '/shop/' %}">
+	<meta name="csrf-token" content="{{ csrf_token }}">
+	<!-- FAVICONS ICON -->
+	<link rel="icon" type="image/x-icon" href="images/favicon.png">
+	
+	<!-- PAGE TITLE HERE -->
+	<title>Zimbabwe Moonshop Marketplace</title>
+	
+	<!-- MOBILE SPECIFIC -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<!-- STYLESHEETS -->
+	<link rel="stylesheet" type="text/css" href="vendor/bootstrap-select/dist/css/bootstrap-select.min.css">
+	<link rel="stylesheet" type="text/css" href="icons/fontawesome/css/all.min.css">
+	<link rel="stylesheet" type="text/css" href="icons/themify/themify-icons.css">
+	<link rel="stylesheet" type="text/css" href="icons/flaticon/flaticon_mooncart.css">
+	<link rel="stylesheet" type="text/css" href="vendor/swiper/swiper-bundle.min.css">
+	<link rel="stylesheet" type="text/css" href="vendor/nouislider/nouislider.min.css">
+	<link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
+	<link rel="stylesheet" type="text/css" href="vendor/lightgallery/dist/css/lightgallery.css" >
+    <link rel="stylesheet" type="text/css" href="vendor/lightgallery/dist/css/lg-thumbnail.css">
+    <link rel="stylesheet" type="text/css" href="vendor/lightgallery/dist/css/lg-zoom.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+	
+	<!-- GOOGLE FONTS-->
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div class="page-wraper">
+	
+	
+	<!-- Header -->
+	<header class="site-header mo-left header header-transparent">			
+		<!-- Main Header -->
+		<div class="sticky-header main-bar-wraper navbar-expand-lg">
+			<div class="main-bar clearfix">
+				<div class="container-fluid clearfix">
+					<!-- Website Logo -->
+					<div class="logo-header logo-dark me-md-5">
+						<a href="/"><img src="images/logo.svg" alt="logo"></a>
+					</div>
+					
+					<!-- Nav Toggle Button -->
+					<button class="navbar-toggler collapsed navicon justify-content-end" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+					
+					<!-- EXTRA NAV -->
+					<div class="extra-nav">
+						<div class="extra-cell">						
+							<ul class="header-right">
+								<li class="nav-item login-link">
+									{% if user.is_authenticated %}
+										<a class="nav-link" href="{% url 'logout' %}">
+											LOGOUT
+										</a>
+									{% else %}
+										<a class="nav-link" href="{% url 'login' %}">
+											LOGIN / REGISTER
+										</a>
+									{% endif %}
+								</li>
+								
+								<!-- <li class="nav-item search-link">
+									<a class="nav-link"  href="javascript:void(0);" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTop" aria-controls="offcanvasTop">
+										<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="10.0535" cy="10.55" r="7.49047" stroke="var(--white)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+											<path d="M15.2632 16.1487L18.1999 19.0778" stroke="var(--white)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+									</a>
+								</li>
+								<li class="nav-item wishlist-link">
+									<a class="nav-link" href="javascript:void(0);" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+										<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M2.64119 10.4097C1.74702 7.61808 2.79202 4.42724 5.72285 3.48308C7.26452 2.98558 8.96619 3.27891 10.2479 4.24308C11.4604 3.30558 13.2245 2.98891 14.7645 3.48308C17.6954 4.42724 18.747 7.61808 17.8537 10.4097C16.462 14.8347 10.2479 18.2431 10.2479 18.2431C10.2479 18.2431 4.07952 14.8864 2.64119 10.4097Z" stroke="var(--white)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+											<path d="M13.5813 6.32781C14.473 6.61614 15.103 7.41197 15.1788 8.34614" stroke="var(--white)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+									</a>
+								</li> -->
+								<li class="nav-item cart-link">
+									<a href="javascript:void(0);" class="nav-link cart-btn"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+										<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M1.08374 2.61947C1.08374 2.27429 1.36356 1.99447 1.70874 1.99447H3.29314C3.91727 1.99447 4.4722 2.39163 4.67352 2.98239L5.06379 4.1276H15.4584C17.6446 4.1276 19.4168 5.89981 19.4168 8.08593V11.5379C19.4168 13.7241 17.6446 15.4963 15.4584 15.4963H9.22182C7.30561 15.4963 5.66457 14.1237 5.32583 12.2377L4.00967 4.90953L3.49034 3.3856C3.46158 3.30121 3.3823 3.24447 3.29314 3.24447H1.70874C1.36356 3.24447 1.08374 2.96465 1.08374 2.61947ZM5.36374 5.3776L6.55614 12.0167C6.78791 13.3072 7.91073 14.2463 9.22182 14.2463H15.4584C16.9542 14.2463 18.1668 13.0337 18.1668 11.5379V8.08593C18.1668 6.59016 16.9542 5.3776 15.4584 5.3776H5.36374Z" fill="var(--white)"/>
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M8.16479 17.8278C8.16479 17.1374 8.72444 16.5778 9.4148 16.5778H9.42313C10.1135 16.5778 10.6731 17.1374 10.6731 17.8278C10.6731 18.5182 10.1135 19.0778 9.42313 19.0778H9.4148C8.72444 19.0778 8.16479 18.5182 8.16479 17.8278Z" fill="var(--white)"/>
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M14.8315 17.8278C14.8315 17.1374 15.3912 16.5778 16.0815 16.5778H16.0899C16.7802 16.5778 17.3399 17.1374 17.3399 17.8278C17.3399 18.5182 16.7802 19.0778 16.0899 19.0778H16.0815C15.3912 19.0778 14.8315 18.5182 14.8315 17.8278Z" fill="var(--white)"/>
+										</svg>
+										{% if user.is_authenticated %}
+    <span class="badge badge-circle">{{ cart_items|length }}</span>
+{% endif %}
+
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					
+					<!-- Main Nav -->
+					<div class="header-nav navbar-collapse collapse justify-content-start" id="navbarNavDropdown">
+						<div class="logo-header logo-dark">
+							<a href="/"><img src="images/logo.svg" alt=""></a>
+						</div>
+						<ul class="nav navbar-nav dark-nav">
+							<li class="has-mega-menu">
+								<a href="/shop"><span>Shop</span></a>
+							
+							</li>
+							<li class="has-mega-menu">
+								<a href="/account"><span>Account</span></a>
+							
+							</li>
+							
+							<li><a href="/contact">Contact Us</a></li>
+						</ul>
+						
+						<div class="dz-social-icon">
+							<ul>
+								<li><a class="fab fa-facebook-f" target="_blank" href="javascript:void(0);"></a></li>
+								<li><a class="fab fa-twitter" target="_blank" href="javascript:void(0);"></a></li>
+								<li><a class="fab fa-linkedin-in" target="_blank" href="https://www.linkedin.com/showcase/3686700/admin/"></a></li>
+								<li><a class="fab fa-instagram" target="_blank" href="javascript:void(0);"></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Main Header End -->
+		
+		
+		<!-- SearchBar -->
+		<div class="dz-search-area dz-offcanvas offcanvas offcanvas-top" tabindex="-1" id="offcanvasTop">
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+				&times;
+			</button>
+			<div class="container">
+				<form class="header-item-search">
+					<div class="input-group search-input">
+						<select class="default-select">
+							<option>All Categories</option>
+							<option>Wooden Bottles </option>
+							<option>Wooden Furniture</option>
+							<option>Metal Utensils</option>
+							<option>Wooden Utensils</option>
+							<option>Baby Products</option>
+							<option>Yoga Mats</option>
+							<option>Eco-Friendly</option>
+							<option>Childern's Strollers</option>
+							<option>Bamboo products</option>
+							<option>Healthy Products</option>
+							<option>Luxury Couch</option>
+							<option>Video Instructors</option>
+						</select>
+						<input type="text" class="form-control" aria-label="Text input with dropdown button" placeholder="Search Product">
+						<button class="btn" type="button">
+							<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="10.0535" cy="10.5399" r="7.49047" stroke="#0D775E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+								<path d="M15.2632 16.1387L18.1999 19.0677" stroke="#0D775E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</button>
+					</div>
+					<ul class="recent-tag">
+						<li class="pe-0"><span>Quick Search :</span></li>
+						<li><a href="shop-list.html">Wooden Products</a></li>
+						<li><a href="shop-list.html">Metal Products</a></li>
+						<li><a href="shop-list.html">Baby Products</a></li>
+						<li><a href="shop-list.html">Yoga Mats</a></li>
+					</ul>
+				</form>
+				<div class="row">
+					<div class="col-xl-12">
+						<h5 class="mb-3">You May Also Like</h5>
+						<div class="swiper category-swiper2">
+							<div class="swiper-wrapper">
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/1.png" alt="image">
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Wooden Water Bottles</a></h6>
+											<h6 class="price">$40.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/3.png" alt="image">
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Bamboo toothbrushes</a></h6>
+											<h6 class="price">$30.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/4.png" alt="image">
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Eco friendly bags</a></h6>
+											<h6 class="price">$35.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/2.png" alt="image">
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Wooden Cup</a></h6>
+											<h6 class="price">$20.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/5.png" alt="image">
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Bamboo toothbrushes</a></h6>
+											<h6 class="price">$70.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/6.png" alt="image">
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Eco friendly bags</a></h6>
+											<h6 class="price">$45.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/7.png" alt="image">	
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Wooden Bottles</a></h6>
+											<h6 class="price">$40.00</h6>
+										</div>
+									</div>
+								</div>
+								<div class="swiper-slide">
+									<div class="shop-card">
+										<div class="dz-media">
+											<img src="images/shop/product/4.png" alt="image">	
+										</div>
+										<div class="dz-content">
+											<h6 class="title"><a href="shop-list.html">Paper Bags</a></h6>
+											<h6 class="price">$60.00</h6>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- SearchBar -->
+		
+		<!-- Sidebar cart -->
+		<div class="offcanvas dz-offcanvas offcanvas offcanvas-end " tabindex="-1" id="offcanvasRight">
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+				&times;
+			</button>
+			<div class="offcanvas-body">
+				<div class="product-description">
+					<div class="dz-tabs">
+					<ul>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active" id="shopping-cart" data-bs-toggle="tab" data-bs-target="#shopping-cart-pane" type="button" role="tab" aria-controls="shopping-cart-pane" aria-selected="true">
+								Shopping Cart <span class="badge badge-light">{{ cart_items_count }}</span>
+							</button>
+						</li>
+					</ul>
+						<div class="tab-content pt-4" id="dz-shopcart-sidebar">
+							<div class="tab-content pt-4" id="dz-shopcart-sidebar">
+								<div class="tab-pane fade show active" id="shopping-cart-pane" role="tabpanel" aria-labelledby="shopping-cart" tabindex="0">
+									<div class="shop-sidebar-cart">
+										<ul class="sidebar-cart-list">
+											{% for cart_item in cart_items %}
+											<li>
+												<div class="cart-widget">
+													<div class="dz-media me-3">
+														<img src="{{ cart_item.product.image.url }}" alt="{{ cart_item.product.name }}">
+													</div>
+													<div class="cart-content">
+														<h6 class="title"><a href="product-thumbnail.html">{{ cart_item.product.name }}</a></h6>
+														<div class="d-flex align-items-center">
+															<div class="btn-quantity light quantity-sm me-3">
+																<input type="number" value="{{ cart_item.quantity }}" min="1" class="quantity-input"  onchange="updateCartItemQuantityy(this)" data-cart-item-id="{{ cart_item.id }}">
+															</div>
+															<h6 class="dz-price text-primary mb-0">{{ cart_item.sub_total|floatformat:2  }}</h6>
+														</div>
+													</div>
+													<a href="javascript:void(0);" class="dz-close" data-cart-item-id="{{ cart_item.id }}">
+														<i class="ti-close"></i>
+													</a>
+												</div>
+											</li>
+											{% empty %}
+											<li>Your cart is empty</li>
+											{% endfor %}
+										</ul>
+										<div class="cart-total">
+											<h5 class="mb-0">Subtotal:</h5>
+											<h5 class="mb-0" id="cart-subtotal">$ {{ total_price|floatformat:2  }}</h5>
+										</div>
+										<div class="mt-auto">
+											<div class="shipping-time">
+												<div class="dz-icon">
+													<i class="flaticon flaticon-ship"></i>
+												</div>
+												<div class="shipping-content">
+													<h6 class="title pe-4">Congratulations, you've got free shipping!</h6>
+													<div class="progress">
+														<div class="progress-bar progress-animated border-0" style="width: 75%;" role="progressbar">
+															<span class="sr-only">75% Complete</span>
+														</div>
+													</div>
+												</div>
+											</div>
+											<a href="{% url 'payments' %}" class="btn btn-light btn-block m-b20">Checkout</a>
+											<a href="{% url 'cart' %}" class="btn btn-secondary btn-block">View Cart</a>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane fade" id="wishlist-pane" role="tabpanel" aria-labelledby="wishlist" tabindex="0">
+								<div class="shop-sidebar-cart">
+									<ul class="sidebar-cart-list">
+										<li>
+											<div class="cart-widget">
+												<div class="dz-media me-3">
+													<img src="images/shop/shop-cart/pic1.jpg" alt="">
+												</div>
+												<div class="cart-content">
+													<h6 class="title"><a href="product-thumbnail.html">Wooden Water Bottles</a></h6>
+													<div class="d-flex align-items-center">
+														<h6 class="dz-price text-primary mb-0">$50.00</h6>
+													</div>
+												</div>
+												<a href="javascript:void(0);" class="dz-close">
+													<i class="ti-close"></i>
+												</a>
+											</div>
+										</li>
+										<li>
+											<div class="cart-widget">
+												<div class="dz-media me-3">
+													<img src="images/shop/shop-cart/pic2.jpg" alt="">
+												</div>
+												<div class="cart-content">
+													<h6 class="title"><a href="product-thumbnail.html">Wooden Cup</a></h6>
+													<div class="d-flex align-items-center">
+														<h6 class="dz-price text-primary mb-0">$40.00</h6>
+													</div>
+												</div>
+												<a href="javascript:void(0);" class="dz-close">
+													<i class="ti-close"></i> 
+												</a>
+											</div>
+										</li>
+										<li>
+											<div class="cart-widget">
+												<div class="dz-media me-3">
+													<img src="images/shop/shop-cart/pic3.jpg" alt="">
+												</div>
+												<div class="cart-content">
+													<h6 class="title"><a href="product-thumbnail.html">Bamboo toothbrushes</a></h6>
+													<div class="d-flex align-items-center">
+														<h6 class="dz-price text-primary mb-0">$65.00</h6>
+													</div>
+												</div>
+												<a href="javascript:void(0);" class="dz-close">
+													<i class="ti-close"></i>
+												</a>
+											</div>
+										</li>	
+									</ul>
+									<div class="mt-auto">
+										<a href="shop-wishlist.html" class="btn btn-secondary btn-block">Check Your Favourite</a>
+									</div>	
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Sidebar cart -->
+	</header>
+	<!-- Header End -->
+	
+	<div class="page-content">
+		<!--banner-->
+		<div class="dz-bnr-inr style-1" style="background-image:url(images/background/bg-shape.jpg);">
+			<div class="container">
+				<div class="dz-bnr-inr-entry">
+					<h1>Shop Standard</h1>
+					<nav aria-label="breadcrumb" class="breadcrumb-row">
+						<ul class="breadcrumb">
+							<li class="breadcrumb-item"><a href="/home/"> Home</a></li>
+							<li class="breadcrumb-item">Shop Standard</li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</div>
+		
+		<section class="content-inner-1 pt-3 z-index-unset">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-20 col-xl-3">
+						<div class="sticky-xl-top">
+							<a href="javascript:void(0);" class="panel-close-btn">																	
+								<svg width="35" height="35" viewBox="0 0 51 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M37.748 12.5L12.748 37.5" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+									<path d="M12.748 12.5L37.748 37.5" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</a>
+							<div class="shop-filter mt-xl-2 mt-0">
+								<aside>
+									<!-- Search Bar -->
+									<form method="GET" action="{% url 'shop' %}">
+										<div class="widget widget_search">
+											<div class="form-group">
+												<div class="input-group">
+													<input name="search" type="search" class="form-control" placeholder="Search Product" value="{{ query }}">
+													<div class="input-group-addon">
+														<button type="submit" class="btn">
+															<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="#0D775E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+																<path d="M17.5 17.5L13.875 13.875" stroke="#0D775E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+															</svg>
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+							
+										<!-- Price Filter -->
+										<div class="widget">
+											<h6 class="widget-title">Price</h6>
+											<div class="price">
+												<div class="form-group">
+													<label for="min_price">Min Price</label>
+													<input type="number" class="form-control" name="min_price" value="{{ min_price }}">
+												</div>
+												<div class="form-group">
+													<label for="max_price">Max Price</label>
+													<input type="number" class="form-control" name="max_price" value="{{ max_price }}">
+												</div>
+											</div>
+										</div>
+							
+										<!-- Category Filter -->
+										<div class="widget widget_categories">
+											<h6 class="widget-title">Category</h6>
+											<ul>
+												{% for category in categories %}
+												<li class="cat-item {% if selected_category == category.name %}active{% endif %}">
+													<label>
+														<input type="radio" name="category" value="{{ category.name }}" {% if selected_category == category.name %}checked{% endif %}>
+														{{ category.name }}
+													</label>
+												</li>
+												{% endfor %}
+											</ul>
+										</div>
+							
+										<!-- Filter Buttons -->
+										<button type="submit" class="btn btn-sm font-14 btn-primary btn-sharp">APPLY FILTERS</button>
+										<a href="{% url 'shop' %}" class="btn btn-sm font-14 btn-secondary btn-sharp">RESET</a>
+									</form>
+								</aside>
+							</div>
+							
+						
+							
+						</div>
+					</div>
+					<div class="col-80 col-xl-9">
+						<div class="filter-wrapper">
+							<div class="filter-left-area">								
+								<ul class="filter-tag">
+							
+								</ul>
+								<span></span>
+							</div>
+							<div class="filter-right-area">
+								<a href="javascript:void(0);" class="panel-btn me-2">
+									<svg class="me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" width="20" height="20"><g id="Layer_28" data-name="Layer 28"><path d="M2.54,5H15v.5A1.5,1.5,0,0,0,16.5,7h2A1.5,1.5,0,0,0,20,5.5V5h2.33a.5.5,0,0,0,0-1H20V3.5A1.5,1.5,0,0,0,18.5,2h-2A1.5,1.5,0,0,0,15,3.5V4H2.54a.5.5,0,0,0,0,1ZM16,3.5a.5.5,0,0,1,.5-.5h2a.5.5,0,0,1,.5.5v2a.5.5,0,0,1-.5.5h-2a.5.5,0,0,1-.5-.5Z"></path><path d="M22.4,20H18v-.5A1.5,1.5,0,0,0,16.5,18h-2A1.5,1.5,0,0,0,13,19.5V20H2.55a.5.5,0,0,0,0,1H13v.5A1.5,1.5,0,0,0,14.5,23h2A1.5,1.5,0,0,0,18,21.5V21h4.4a.5.5,0,0,0,0-1ZM17,21.5a.5.5,0,0,1-.5.5h-2a.5.5,0,0,1-.5-.5v-2a.5.5,0,0,1,.5-.5h2a.5.5,0,0,1,.5.5Z"></path><path d="M8.5,15h2A1.5,1.5,0,0,0,12,13.5V13H22.45a.5.5,0,1,0,0-1H12v-.5A1.5,1.5,0,0,0,10.5,10h-2A1.5,1.5,0,0,0,7,11.5V12H2.6a.5.5,0,1,0,0,1H7v.5A1.5,1.5,0,0,0,8.5,15ZM8,11.5a.5.5,0,0,1,.5-.5h2a.5.5,0,0,1,.5.5v2a.5.5,0,0,1-.5.5h-2a.5.5,0,0,1-.5-.5Z"></path></g></svg>
+									Filter
+								</a>
+								<div class="form-group">
+									<select class="default-select">
+								
+									</select>
+								</div>
+								<div class="form-group Category">
+									<select class="default-select">
+								
+									</select>
+								</div>
+								<div class="shop-tab">
+									<ul class="nav" role="tablist" id="dz-shop-tab">
+										<li class="nav-item" role="presentation">
+											<a href="#tab-list-list" class="nav-link active" id="tab-list-list-btn" data-bs-toggle="pill" data-bs-target="#tab-list-list" role="tab" aria-controls="tab-list-list" aria-selected="true">
+												<i class="flaticon flaticon-list"></i>
+											</a>
+										</li>
+										
+									</ul>
+								</div>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="col-12 tab-content shop-" id="pills-tabContent">
+								<div class="tab-pane fade active show " id="tab-list-list" role="tabpanel" aria-labelledby="tab-list-list-btn">
+									<div class="row">
+										<div class="row">
+											{% for product in products %}
+											<div class="col-md-12 col-sm-12 col-xxxl-6">
+												<div class="dz-shop-card style-2">
+													<div class="dz-media">
+														<img src="{{ product.image.url }}" alt="{{ product.name }}" 
+															 style="width: 100%; max-width: 300px; height: 300px; object-fit: cover; border-radius: 5px;">
+														
+														{% if product.discount > 0 %}
+															<div class="product-tag">
+																<span class="badge badge-secondary">Sale</span>
+															</div>
+														{% endif %}
+													</div>
+													
+													<div class="dz-content">
+														<div class="dz-header">
+															<div>
+																<h5>{{ product.name }}</h5>
+															</div>
+															<div class="review-num">
+																<ul class="dz-rating">
+																
+																</ul>
+																<span><a href="javascript:void(0);">{{ product.countReview }} Review</a></span>
+															</div>
+														</div>
+														<div class="dz-body">
+															<div class="dz-rating-box">
+																<div>
+																	<p class="dz-para">{{ product.description|truncatewords:20 }}</p>
+																</div>
+															</div>
+															<div class="rate">
+																<div class="d-flex align-items-center mb-xl-3 mb-2">
+																	<div class="meta-content">
+																		<span class="price-name">Price</span>
+																		<span class="price-num">${{ product.price }}</span>
+																	</div>
+																</div>
+																<div class="d-flex">
+																	<a href="{% url 'add_to_cart' product.id %}" class="btn btn-secondary btn-md btn-icon">
+																		<i class="icon feather icon-shopping-cart d-md-none d-block"></i>
+																		<span class="d-md-block d-none">Add to cart</span>
+																	</a>
+																	<div class="bookmark-btn style-1">
+																		<input class="form-check-input" type="checkbox" id="favoriteCheck{{ product.id }}">
+																		<label class="form-check-label" for="favoriteCheck{{ product.id }}">
+																			<svg width="23" height="23" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+																				<path fill-rule="evenodd" clip-rule="evenodd" d="M2.64094 9.89964C1.74678 7.10798 2.79178 3.91714 5.72261 2.97298C7.26428 2.47548 8.96594 2.76881 10.2476 3.73298C11.4601 2.79548 13.2243 2.47881 14.7643 2.97298C17.6951 3.91714 18.7468 7.10798 17.8534 9.89964C16.4618 14.3246 10.2476 17.733 10.2476 17.733C10.2476 17.733 4.07928 14.3763 2.64094 9.89964Z" stroke="#5E626F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+																				<path d="M13.5811 5.81787C14.4727 6.1062 15.1027 6.90204 15.1786 7.8362" stroke="#5E626F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+																			</svg>
+																		</label>
+																	</div>
+																	
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											{% endfor %}
+										</div>
+										
+									
+								
+								
+									</div>
+								</div>
+						
+							</div>
+						</div>
+						
+						
+							<div class="row page mt-0">
+								<div class="col-md-6">
+									<p class="page-text">
+										Showing {{ products.start_index }}–{{ products.end_index }} of {{ products.paginator.count }} results
+									</p>
+								</div>
+								<div class="col-md-6">
+									<nav aria-label="Blog Pagination">
+										<ul class="pagination style-1">
+											{% if products.has_previous %}
+											<li class="page-item">
+												<a class="page-link prev" href="?page={{ products.previous_page_number }}">Prev</a>
+											</li>
+											{% else %}
+											<li class="page-item disabled"><a class="page-link prev" href="javascript:void(0);">Prev</a></li>
+											{% endif %}
+							
+											{% for num in products.paginator.page_range %}
+											<li class="page-item {% if products.number == num %}active{% endif %}">
+												<a class="page-link" href="?page={{ num }}">{{ num }}</a>
+											</li>
+											{% endfor %}
+							
+											{% if products.has_next %}
+											<li class="page-item">
+												<a class="page-link next" href="?page={{ products.next_page_number }}">Next</a>
+											</li>
+											{% else %}
+											<li class="page-item disabled"><a class="page-link next" href="javascript:void(0);">Next</a></li>
+											{% endif %}
+										</ul>
+									</nav>
+								</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<!-- Icon Box Start -->
+	<!-- Icon Box Start -->
+<section class="content-inner py-0">
+    <div class="container-fluid px-0">
+        <div class="row gx-0">
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+                <div class="icon-bx-wraper style-2 bg-light">
+                    <div class="icon-bx">
+                        <img src="images/svg/icon-bx/password-check.svg" alt="Filter Icon">
+                    </div>
+                    <div class="icon-content">
+                        <h5 class="dz-title">Filter & Discover</h5>
+                        <p>Easily search and filter through a wide variety of products to find exactly what you need in seconds.</p>
+                    </div>
+                    <div class="data-text">01</div>
+                </div>    
+            </div>
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+                <div class="icon-bx-wraper style-2">
+                    <div class="icon-bx">
+                        <img src="images/svg/icon-bx/cart.svg" alt="Cart Icon">
+                    </div>
+                    <div class="icon-content">
+                        <h5 class="dz-title">Add to Cart</h5>
+                        <p>Select your desired products and add them to your cart with a seamless and user-friendly experience.</p>
+                    </div>
+                    <div class="data-text">02</div>
+                </div>    
+            </div>
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+                <div class="icon-bx-wraper style-2 bg-light">
+                    <div class="icon-bx">
+                        <img src="images/svg/icon-bx/discovery.svg" alt="Shipping Icon">
+                    </div>
+                    <div class="icon-content">
+                        <h5 class="dz-title">Fast Shipping</h5>
+                        <p>Get your orders delivered quickly with our reliable and efficient shipping services.</p>
+                    </div>
+                    <div class="data-text">03</div>
+                </div>    
+            </div>
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+                <div class="icon-bx-wraper style-2">
+                    <div class="icon-bx">
+                        <img src="images/svg/icon-bx/box-tick.svg" alt="Enjoy Icon">
+                    </div>
+                    <div class="icon-content">
+                        <h5 class="dz-title">Enjoy The Product</h5>
+                        <p>Unbox and enjoy top-quality products designed to enhance your everyday life.</p>
+                    </div>
+                    <div class="data-text">04</div>
+                </div>    
+            </div>
+        </div>
+    </div>
+</section>
+
+	</div>
+	
+	<!-- Footer -->
+	<footer class="site-footer style-1">
+		<!-- Footer Top -->
+		<div class="footer-top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-3 col-md-4 col-sm-6">
+						<div class="widget widget_about me-2">
+							<div class="footer-logo logo-white">
+								<a href="index-2.html"><img src="images/logo.svg" alt="/"></a> 
+							</div>
+							<ul class="widget-address">
+								<li>
+									<p><span>Address</span> :Harare,Zimbabwe</p>
+								</li>
+								<li>
+									<p><span>E-mail</span> : example@info.com</p>
+								</li>
+								<li>
+									<p><span>Phone</span> : (064) 332-1233</p>
+								</li>
+							</ul>
+							<div class="subscribe_widget">
+							
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-3 col-md-4 col-sm-6">
+						<div class="widget widget_post">
+							
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-3 col-sm-4 col-6">
+						<div class="widget widget_services">
+							<h5 class="footer-title">Our Stores</h5>
+							<ul>
+								<li><a href="javascript:void(0);">Mbare Musika></li>
+								<li><a href="javascript:void(0);">Copacabana</a></li>
+								<li><a href="javascript:void(0);">Gweru</a></li>
+								<li><a href="javascript:void(0);">Masvingo</a></li>
+								<li><a href="javascript:void(0);">Chiredzi</a></li>
+								<li><a href="javascript:void(0);">Bulawayo</a></li>
+							</ul>   
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-3 col-sm-4 col-6">
+						<div class="widget widget_services">
+							<h5 class="footer-title">Useful Links</h5>
+							<ul>
+								<li><a href="javascript:void(0);">Privacy Policy</a></li>
+								<li><a href="javascript:void(0);">Returns</a></li>
+								<li><a href="javascript:void(0);">Terms & Conditions</a></li>
+								<li><a href="javascript:void(0);">Contact Us</a></li>
+								<li><a href="javascript:void(0);">Latest News</a></li>
+								<li><a href="javascript:void(0);">Our Sitemap</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-2 col-md-3 col-sm-4">
+						<div class="widget widget_services">
+							<h5 class="footer-title">Footer Menu</h5>
+							<ul>
+								<li><a href="javascript:void(0);">Instagram profile</a></li>
+								<li><a href="javascript:void(0);">New Collection</a></li>
+								<li><a href="javascript:void(0);">Woman Dress</a></li>
+								<li><a href="javascript:void(0);">Contact Us</a></li>
+								<li><a href="javascript:void(0);">Latest News</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Footer Top End -->
+		
+		<!-- Footer Bottom -->
+		<div class="footer-bottom">
+			<div class="container">
+				<div class="row fb-inner">
+					<div class="col-lg-6 col-md-12 text-start"> 
+						<p class="copyright-text">© 2025 <a href="https://hugebinary.com/">Zimbabwe Moonshop Martkeplace</a> Theme. All Rights Reserved TaniaTech</p>
+					</div>
+					<div class="col-lg-6 col-md-12 text-end"> 
+						<div class="d-flex align-items-center justify-content-center justify-content-md-center justify-content-xl-end">
+							<span class="me-3">We Accept: </span>
+							<img src="images/footer-img.png" alt="/">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Footer Bottom End -->
+		
+	</footer>
+	<!-- Footer End -->
+	
+	<button class="scroltop" type="button"><i class="fas fa-arrow-up"></i></button>
+
+	<!-- Quick Modal Start -->
+		<div class="modal quick-view-modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+						<i class="icon feather icon-x"></i>
+					</button>
+					<div class="modal-body">
+						<div class="row g-xl-4 g-3">
+							<div class="col-xl-6 col-md-6">
+								<div class="dz-product-detail mb-0">
+									<div class="swiper-btn-center-lr">
+										<div class="swiper quick-modal-swiper2">
+											<div class="swiper-wrapper" id="lightgallery">
+												<div class="swiper-slide">
+													<div class="dz-media DZoomImage">
+														<a class="mfp-link lg-item" href="images/products/baby-seat.png" data-src="images/products/baby-seat.png">
+															<i class="feather icon-maximize dz-maximize top-right"></i>
+														</a>
+														<img src="images/products/baby-seat.png" alt="image">
+													</div>
+												</div>
+												<div class="swiper-slide">
+													<div class="dz-media DZoomImage">
+														<a class="mfp-link lg-item" href="images/products/baby-seat2.png" data-src="images/products/baby-seat2.png">
+															<i class="feather icon-maximize dz-maximize top-right"></i>
+														</a>
+														<img src="images/products/baby-seat2.png" alt="image">
+													</div>
+												</div>
+												<div class="swiper-slide">
+													<div class="dz-media DZoomImage">
+														<a class="mfp-link lg-item" href="images/products/baby-seat3.png" data-src="images/products/baby-seat3.png">
+															<i class="feather icon-maximize dz-maximize top-right"></i>
+														</a>
+														<img src="images/products/baby-seat3.png" alt="image">
+													</div>
+												</div>
+												<div class="swiper-slide">
+													<div class="dz-media DZoomImage">
+														<a class="mfp-link lg-item" href="images/products/baby-seat.png" data-src="images/products/baby-seat.png">
+															<i class="feather icon-maximize dz-maximize top-right"></i>
+														</a>
+														<img src="images/products/baby-seat.png" alt="image">
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="swiper quick-modal-swiper thumb-swiper-lg thumb-sm swiper-vertical">
+											<div class="swiper-wrapper">
+												<div class="swiper-slide">
+													<img src="images/products/thumb-img/seat1.png" alt="image">
+												</div>
+												<div class="swiper-slide">
+													<img src="images/products/thumb-img/seat2.png" alt="image">
+												</div>
+												<div class="swiper-slide">
+													<img src="images/products/thumb-img/seat3.png" alt="image">
+												</div>
+												<div class="swiper-slide">
+													<img src="images/products/thumb-img/seat1.png" alt="image">
+												</div>
+											</div>
+										</div>
+									</div>	
+								</div>	
+							</div>
+							<div class="col-xl-6 col-md-6">
+								<div class="dz-product-detail style-2 ps-xl-3 ps-0 pt-2 mb-0">
+									<div class="dz-content">
+										<div class="dz-content-footer">
+											<div class="dz-content-start">
+												<span class="badge bg-purple mb-2">SALE 20% Off</span>
+												<h4 class="title mb-1"><a href="shop-list.html">Baby Strollers</a></h4>
+												<div class="review-num">
+													<ul class="dz-rating me-2">
+														<li>
+															<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M6.74805 0.234375L8.72301 4.51608L13.4054 5.07126L9.9436 8.27267L10.8625 12.8975L6.74805 10.5944L2.63355 12.8975L3.5525 8.27267L0.090651 5.07126L4.77309 4.51608L6.74805 0.234375Z" fill="#FF8A00"></path>
+															</svg>
+														</li>	
+														<li>
+															<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M6.74805 0.234375L8.72301 4.51608L13.4054 5.07126L9.9436 8.27267L10.8625 12.8975L6.74805 10.5944L2.63355 12.8975L3.5525 8.27267L0.090651 5.07126L4.77309 4.51608L6.74805 0.234375Z" fill="#FF8A00"></path>
+															</svg>
+														</li>
+														<li>
+															<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M6.74805 0.234375L8.72301 4.51608L13.4054 5.07126L9.9436 8.27267L10.8625 12.8975L6.74805 10.5944L2.63355 12.8975L3.5525 8.27267L0.090651 5.07126L4.77309 4.51608L6.74805 0.234375Z" fill="#FF8A00"></path>
+															</svg>
+														</li>
+														<li>
+															<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path opacity="0.2" d="M6.74805 0.234375L8.72301 4.51608L13.4054 5.07126L9.9436 8.27267L10.8625 12.8975L6.74805 10.5944L2.63355 12.8975L3.5525 8.27267L0.090651 5.07126L4.77309 4.51608L6.74805 0.234375Z" fill="#5E626F"></path>
+															</svg>
+
+														</li>
+														<li>
+															<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path opacity="0.2" d="M6.74805 0.234375L8.72301 4.51608L13.4054 5.07126L9.9436 8.27267L10.8625 12.8975L6.74805 10.5944L2.63355 12.8975L3.5525 8.27267L0.090651 5.07126L4.77309 4.51608L6.74805 0.234375Z" fill="#5E626F"></path>
+															</svg>
+														</li>	
+													</ul>
+													<span class="text-secondary me-2">4.7 Rating</span>
+													<a href="javascript:void(0);">(5 customer reviews)</a>
+												</div>
+											</div>
+										</div>
+										<p class="para-text">
+											Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has.
+										</p>
+										<div class="meta-content m-b20 d-flex align-items-end">
+											<div class="me-3">
+												<span class="form-label">Price</span>
+												<span class="price-num">$125.75 <del>$132.17</del></span>
+											</div>
+											<div class="btn-quantity light me-0">
+												<label class="form-label">Quantity</label>
+												<input  type="text" value="1" name="demo_vertical2">
+											</div>
+										</div>
+										<div class="btn-group cart-btn">
+											<a href="shop-cart.html" class="btn btn-md btn-secondary text-uppercase">Add To Cart</a>
+											<a href="shop-wishlist.html" class="btn btn-md btn-light btn-icon">
+												<svg width="19" height="17" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M9.24805 16.9986C8.99179 16.9986 8.74474 16.9058 8.5522 16.7371C7.82504 16.1013 7.12398 15.5038 6.50545 14.9767L6.50229 14.974C4.68886 13.4286 3.12289 12.094 2.03333 10.7794C0.815353 9.30968 0.248047 7.9162 0.248047 6.39391C0.248047 4.91487 0.755203 3.55037 1.67599 2.55157C2.60777 1.54097 3.88631 0.984375 5.27649 0.984375C6.31552 0.984375 7.26707 1.31287 8.10464 1.96065C8.52734 2.28763 8.91049 2.68781 9.24805 3.15459C9.58574 2.68781 9.96875 2.28763 10.3916 1.96065C11.2292 1.31287 12.1807 0.984375 13.2197 0.984375C14.6098 0.984375 15.8885 1.54097 16.8202 2.55157C17.741 3.55037 18.248 4.91487 18.248 6.39391C18.248 7.9162 17.6809 9.30968 16.4629 10.7792C15.3733 12.094 13.8075 13.4285 11.9944 14.9737C11.3747 15.5016 10.6726 16.1001 9.94376 16.7374C9.75136 16.9058 9.50417 16.9986 9.24805 16.9986ZM5.27649 2.03879C4.18431 2.03879 3.18098 2.47467 2.45108 3.26624C1.71033 4.06975 1.30232 5.18047 1.30232 6.39391C1.30232 7.67422 1.77817 8.81927 2.84508 10.1066C3.87628 11.3509 5.41011 12.658 7.18605 14.1715L7.18935 14.1743C7.81021 14.7034 8.51402 15.3033 9.24654 15.9438C9.98344 15.302 10.6884 14.7012 11.3105 14.1713C13.0863 12.6578 14.6199 11.3509 15.6512 10.1066C16.7179 8.81927 17.1938 7.67422 17.1938 6.39391C17.1938 5.18047 16.7858 4.06975 16.045 3.26624C15.3152 2.47467 14.3118 2.03879 13.2197 2.03879C12.4197 2.03879 11.6851 2.29312 11.0365 2.79465C10.4585 3.24179 10.0558 3.80704 9.81975 4.20255C9.69835 4.40593 9.48466 4.52733 9.24805 4.52733C9.01143 4.52733 8.79774 4.40593 8.67635 4.20255C8.44041 3.80704 8.03777 3.24179 7.45961 2.79465C6.811 2.29312 6.07643 2.03879 5.27649 2.03879Z" fill="black"></path>
+												</svg>
+												Add To Wishlist
+											</a>
+										</div>
+										<div class="dz-info mb-0">
+											<ul>
+												<li>
+													<strong>SKU:</strong>
+													<span>PRT584E63A</span>
+												</li>
+												<li>
+													<strong>Category:</strong>
+													<span>Bottles,</span>
+													<span>Accessories,</span>
+													<span>Mats,</span>
+													<span>Bottles,</span>
+													<span>Trackers</span>
+												</li>
+												<li>
+													<strong>Tags:</strong>
+													<span>Trackers,</span>
+													<span>Bags,</span>
+													<span>Cup,</span>
+													<span>Toothbrushes</span>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- Quick Modal End -->
+
+</div>
+<script>
+
+function updateCartItemQuantity(inputElement) {
+    const cartItemId = inputElement.dataset.cartItemId;  // Get the cart item ID
+    const newQuantity = inputElement.value;  // Get the new quantity
+
+    // If the quantity is invalid (e.g., empty or less than 1), return early
+    if (newQuantity < 1 || isNaN(newQuantity)) {
+        alert("Please enter a valid quantity.");
+        return;
+    }
+		const csrfToken = document.querySelector('meta[name="csrf-token"]');
+    if (!csrfToken) {
+        console.error('CSRF token not found');
+        return;
+    }
+	
+        fetch('/update-cart-item/', {
+            method: 'POST',
+			headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken.content,
+        },
+            body: JSON.stringify({
+                cart_item_id: cartItemId,
+                quantity: newQuantity
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Update the subtotal for this item
+            const subtotalElement = document.querySelector(`.subtotal-amount[data-item-id="${cartItemId}"]`);
+            subtotalElement.textContent = '$' + data.new_subtotal.toFixed(2); // Display new subtotal
+
+            // Update the total cart amount (if needed)
+            // You can update a total amount display here as well.
+            const cartTotal = data.new_total; 
+            document.querySelector('#cart-total').textContent = '$' + cartTotal.toFixed(2);
+        })
+        .catch(error => console.error('Error:', error));
+    }
+
+    // Function to remove cart item
+    function removeCartItem(cartItemId) {
+		const csrfToken = document.querySelector('meta[name="csrf-token"]');
+    if (!csrfToken) {
+        console.error('CSRF token not found');
+        return;
+    }
+        fetch('/remove-cart-item/', {
+            method: 'POST',
+			headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken.content,
+        },
+            body: JSON.stringify({ cart_item_id: cartItemId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Remove the row from the table
+            if (data.success) {
+                const row = document.querySelector(`tr[data-item-id="${cartItemId}"]`);
+                row.remove();
+
+                // Update the cart total amount (if needed)
+                const cartTotal = data.new_total; 
+                document.querySelector('#cart-total').textContent = '$' + cartTotal.toFixed(2);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+
+	function updateCartItemQuantityy(input) {
+    const cartItemId = input.dataset.cartItemId;
+    const newQuantity = parseInt(input.value);
+
+    if (newQuantity < 1) {
+        input.value = 1; // Prevent negative or zero quantity
+        return;
+    }
+
+    // Retrieve CSRF token from meta tag
+    const csrfToken = document.querySelector('meta[name="csrf-token"]');
+    if (!csrfToken) {
+        console.error('CSRF token not found');
+        return;
+    }
+
+    // Send AJAX request to update the cart item
+    fetch('/update-cart-item/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken.content,
+        },
+        body: JSON.stringify({
+            'cart_item_id': cartItemId,
+            'quantity': newQuantity
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update the price
+            const cartWidget = input.closest('.cart-widget');
+            if (cartWidget) {
+                const priceElement = cartWidget.querySelector('.dz-price');
+                if (priceElement) {
+                    priceElement.textContent = data.new_subtotal;
+                }
+            }
+
+            // Update the total
+            const cartTotal = document.getElementById('cart-subtotal');
+            if (cartTotal) {
+                cartTotal.textContent = data.new_total;
+            }
+        } else {
+            console.error('Failed to update cart item:', data.message);
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+
+</script>
+
+</script>
+
+<!-- JAVASCRIPT FILES ========================================= -->
+<script src="js/jquery.min.js"></script><!-- JQUERY MIN JS -->
+<script src="vendor/wow/wow.min.js"></script><!-- WOW JS -->
+<script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script><!-- BOOTSTRAP MIN JS -->
+<script src="vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script><!-- BOOTSTRAP SELECT MIN JS -->
+<script src="vendor/bootstrap-touchspin/bootstrap-touchspin.js"></script><!-- BOOTSTRAP TOUCHSPIN JS -->
+
+<script src="vendor/counter/waypoints-min.js"></script><!-- WAYPOINTS JS -->
+<script src="vendor/counter/counterup.min.js"></script><!-- COUNTERUP JS -->
+<script src="vendor/swiper/swiper-bundle.min.js"></script><!-- SWIPER JS -->
+<script src="vendor/imagesloaded/imagesloaded.js"></script><!-- IMAGESLOADED-->
+<script src="vendor/masonry/masonry-4.2.2.js"></script><!-- MASONRY -->
+<script src="vendor/masonry/isotope.pkgd.min.js"></script><!-- ISOTOPE -->
+<script src="vendor/countdown/jquery.countdown.js"></script><!-- COUNTDOWN FUCTIONS  -->
+<script src="vendor/wnumb/wNumb.js"></script><!-- WNUMB -->
+<script src="vendor/nouislider/nouislider.min.js"></script><!-- NOUSLIDER MIN JS-->
+<script src="js/dz.carousel.js"></script><!-- DZ CAROUSEL JS -->
+<script src="vendor/lightgallery/dist/lightgallery.min.js"></script>
+<script src="vendor/lightgallery/dist/plugins/thumbnail/lg-thumbnail.min.js"></script>
+<script src="vendor/lightgallery/dist/plugins/zoom/lg-zoom.min.js"></script>
+<script src="js/dz.ajax.js"></script><!-- AJAX -->
+<script src="js/custom.js"></script><!-- CUSTOM JS -->
+
+</body>
+
+<!-- Mirrored from mooncart.dexignzone.com/xhtml/shop-standard.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 05 Jan 2025 09:07:59 GMT -->
+</html>
